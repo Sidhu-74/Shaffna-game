@@ -1,0 +1,13 @@
+:root {
+  --purple: #7860c5; --purple-shadow: #554399;
+  --gold: #ffd54d; --gold-shade: #dba735;
+  --coral: #f4807c; --coral-deep: #d84f58;
+  --marquee: #ffde41; --stage: #f9a9a1;
+  --lime: #9be55b; --green: #53ce1f; --green-dark: #2b831c;
+  --hole: #171f18;
+  --red: #d9303a; --red-shadow: #a91d29;
+  --display: #301014; --led: #ff6478;
+  --cream: #fff2cf; --ink: #2b1941;
+  --display-font: 'Arial Black', 'Trebuchet MS', 'Segoe UI', system-ui, sans-serif;
+  --led-font: Consolas, 'Courier New', ui-monospace, monospace;
+}
