@@ -77,10 +77,11 @@ export const useGame = create<GameView & Actions>((set, get) => {
       if (e.type === 'pop') audio.play('pop');
       else if (e.type === 'hit') {
         audio.play('hit');
+        if (e.visible) audio.play('cry');
         if (e.combo >= 4 && e.combo % 3 === 1) audio.play('combo');
         fx = fx.slice(); fx[e.hole] = { id: ++fxId, kind: 'hit' };
       } else if (e.type === 'miss') {
-        if (e.visible) audio.play('miss');
+        if (e.visible) audio.play('laugh');
         if (e.cause === 'whiff') { fx = fx.slice(); fx[e.hole] = { id: ++fxId, kind: 'whiff' }; }
       } else if (e.type === 'end') { audio.stopAll('end'); audio.play('end'); }
     }

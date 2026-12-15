@@ -47,4 +47,12 @@ wav('hit', render(190, (t, x) => (Math.sin(2 * Math.PI * (240 - 130 * x) * t) * 
 wav('miss', note(380, 420, 260, 0.3, tri, 0.05));
 wav('combo', cat(note(70, 880, 880, 0.25), note(120, 1320, 1320, 0.25)));
 wav('end', cat(note(160, 784, 784, 0.3, tri), note(160, 659, 659, 0.3, tri), note(160, 523, 523, 0.3, tri), note(320, 392, 392, 0.3, tri)));
+// Cartoon laugh: four falling "ha" bursts built from a few harmonics (synthesized, not a voice recording).
+const harm = (f, t) => Math.sin(2 * Math.PI * f * t) + 0.5 * Math.sin(4 * Math.PI * f * t) + 0.3 * Math.sin(6 * Math.PI * f * t);
+const ha = (f0) => { let ph = 0; return render(150, (t, x) => { ph += (f0 * (1 - 0.15 * x)) / RATE; return harm(ph, 1) * Math.sin(Math.PI * Math.pow(x, 0.6)) * 0.22 + noise() * 0.03 * (1 - x); }); };
+const gap = (ms) => new Float32Array(Math.floor((RATE * ms) / 1000));
+wav('laugh', cat(ha(360), gap(40), ha(330), gap(40), ha(345), gap(40), ha(300)));
+// Cartoon cry: two wavering wails with vibrato and a falling pitch.
+const wail = (ms, f0, f1) => { let ph = 0; return render(ms, (t, x) => { const f = (f0 + (f1 - f0) * x) * (1 + 0.04 * Math.sin(t * 2 * Math.PI * 6)); ph += f / RATE; return harm(ph, 1) * Math.sin(Math.PI * Math.pow(x, 0.5)) * 0.2; }); };
+wav('cry', cat(wail(480, 520, 400), gap(60), wail(560, 560, 330)));
 console.log('Audio written to', out);

@@ -6,10 +6,12 @@ import pop from '../../assets/audio/pop.wav';
 import hit from '../../assets/audio/hit.wav';
 import miss from '../../assets/audio/miss.wav';
 import combo from '../../assets/audio/combo.wav';
+import laugh from '../../assets/audio/laugh.wav';
+import cry from '../../assets/audio/cry.wav';
 import end from '../../assets/audio/end.wav';
 
 export const PORTRAITS = { normal, laughing, crying } as const;
-export const SOUNDS = { start, pop, hit, miss, combo, end } as const;
+export const SOUNDS = { start, pop, hit, miss, combo, end, laugh, cry } as const;
 
 /** Preload + decode every portrait; rejects with the specific missing file. */
 export function loadPortraits(): Promise<void> {

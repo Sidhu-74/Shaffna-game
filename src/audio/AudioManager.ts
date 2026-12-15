@@ -2,8 +2,8 @@ import { Howl, Howler } from 'howler';
 import { SOUNDS } from '../lib/assetUrls';
 
 type Cue = keyof typeof SOUNDS;
-const VOLUME: Record<Cue, number> = { start: 0.5, pop: 0.3, hit: 0.6, miss: 0.45, combo: 0.4, end: 0.5 };
-const THROTTLE_MS: Partial<Record<Cue, number>> = { pop: 60, hit: 70, miss: 70, combo: 120 };
+const VOLUME: Record<Cue, number> = { start: 0.5, pop: 0.3, hit: 0.6, miss: 0.45, combo: 0.4, end: 0.5, laugh: 0.6, cry: 0.6 };
+const THROTTLE_MS: Partial<Record<Cue, number>> = { pop: 60, hit: 70, miss: 70, combo: 120, laugh: 150, cry: 150 };
 
 /** Local cues via Howler. Initialises only after a user gesture; any failure leaves the game silent. */
 class AudioManager {
